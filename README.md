@@ -89,6 +89,8 @@ the derived panels extend to **September 2026** on the same day.
 │   ├── mgtodataplus/         MGTO district × hour year-to-date workbooks (202312, 202412, 202512, 202609)
 │   ├── dsec_timeseries/      DSEC key-indicator JSON snapshots behind the arrivals series
 │   ├── data.gov.mo_bus_route_shp/   bus route / stop shapefile export
+│   ├── gov_mo_datasets/      other data.gov.mo exports (arrival point, star-level hotel tables, golden-week series)
+│   ├── github_macau-bus-data/  stop list and published timetables (open mirror), snapshot used for the supply layer
 │   ├── geo/stats_zones/      statistical-district polygons (GeoJSON, WGS84), one file per district
 │   └── mopubbus/             public-bus running-time exports (exploratory, not used in the report)
 ├── data_processed/           integrated panels and matching layers (what the notebook and the report read)
