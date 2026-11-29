@@ -1,0 +1,39 @@
+# CISC7204 Class E Team 01 - environment for the report pipeline
+# Install:  pip install -r requirements.txt
+# Order of use:  see Section 9.3 of the final report
+#   notebooks (data build) -> scripts/build_*.py -> Dashboard/app.py -> report
+#
+# The versions below are lower bounds, not pins. The delivered run was executed and
+# verified with the versions listed under "verified with", so a pip install today
+# resolves to the same major lines without freezing the team to one build.
+
+# core analysis stack
+pandas>=2.2
+numpy>=1.26
+scipy>=1.13
+openpyxl>=3.1
+
+# figures and dashboard
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.22
+dash>=2.17
+
+# interactive district map (Section 15 of the pipeline notebook)
+bokeh>=3.3
+
+# notebook execution (proposal figures notebook, M3 pipeline notebook)
+nbformat>=5.9
+nbconvert>=7.10
+ipykernel>=6.28
+
+# report generation
+python-docx>=1.1
+
+# verified with, on the machine that produced the delivered files:
+#   Python 3.11.8
+#   pandas 3.1.1        numpy 2.4.6        scipy 1.17.1      openpyxl 3.1.5
+#   matplotlib 3.11.2   plotly 7.2.0       dash 4.5.1        python-docx 1.2.0
+# Recorded on 2026-11-27 from `importlib.metadata.version` on that interpreter.
+# The panel and figure code avoids features newer than pandas 2.2 / numpy 1.26, so
+# the lower bounds above are the versions the code is written against.

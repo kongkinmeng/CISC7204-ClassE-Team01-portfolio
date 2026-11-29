@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------
+# OS / editor noise
+# ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+env/
+.python-version
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------
+# Jupyter / notebook execution artefacts
+# ---------------------------------------------------------------
+*.nbconvert.ipynb
+jupyter_execute/
+.ipython/
+
+# ---------------------------------------------------------------
+# Panel rebuild snapshots produced by scripts/build_panels.py
+# (previous versions of the integrated panels are copied here)
+# ---------------------------------------------------------------
+data_processed/_backup/
+data_processed/_temp/
+_temp/
+backup/
+
+# ---------------------------------------------------------------
+# Local scratch, logs, exports of the report
+# ---------------------------------------------------------------
+temp/
+tmp/
+*.log
+*.bak
+*.tmp
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.report_export/
+
+# ---------------------------------------------------------------
+# NOTE — deliberately NOT ignored:
+#   data/               raw downloads, tracked (the analysis reads them)
+#   data_processed/     integrated panels, tracked (the notebook reads them)
+#   dataset/            small CSV / Excel exports, tracked
+#   Monthly_Bus_Database/  DSAT releases + provenance index, tracked
+#   figures/            the ten figures embedded in README / report, tracked
+#   reports/*.docx|*.pdf  final report, tracked
+#   Dashboard/plotly.min.js  needed by the self-contained HTML export, tracked
+# ---------------------------------------------------------------
