@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 5480d5b254a487a11b77a101419fe1ce_ea886adbec1b11f1961f525400f8a581
-    ReservedCode1: flYqwhMzh/k1Z5aEIIZgB8D3UVvBu5GMpT2exI1beNbL41G1lVM03UIUx2qGWY56reCxCYQMPCJpzqPBmyPDALzQbh/ngaRN6qPRAwVIcdASNpE07MBovIQth1EJPeiElE7ojZ36evDZBuFsG4pP9tV11dhX7uwxthvH7y9XewgnbUct2xhaaBVN0lY=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 5480d5b254a487a11b77a101419fe1ce_ea886adbec1b11f1961f525400f8a581
-    ReservedCode2: flYqwhMzh/k1Z5aEIIZgB8D3UVvBu5GMpT2exI1beNbL41G1lVM03UIUx2qGWY56reCxCYQMPCJpzqPBmyPDALzQbh/ngaRN6qPRAwVIcdASNpE07MBovIQth1EJPeiElE7ojZ36evDZBuFsG4pP9tV11dhX7uwxthvH7y9XewgnbUct2xhaaBVN0lY=
----
-
 # Visitor Arrivals, Hotel Occupancy and Bus Ridership in Macao
 
 ### CISC7204 Data Science Portfolio — project repository
@@ -434,4 +423,3 @@ notebook cell, so a chart can be matched to its caption without opening a regist
 rooms; DSAT monthly / quarterly ridership releases; data.gov.mo; accessed 4 November 2026.
 - Code in this repository is released for academic reuse with attribution to CISC7204 Class E Team 01.
 **Data files are redistributed, not re-licensed**: they remain the property of their publishers and *are subject to each publisher's terms.*
-
