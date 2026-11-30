@@ -1,4 +1,16 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 5480d5b254a487a11b77a101419fe1ce_ea886adbec1b11f1961f525400f8a581
+    ReservedCode1: flYqwhMzh/k1Z5aEIIZgB8D3UVvBu5GMpT2exI1beNbL41G1lVM03UIUx2qGWY56reCxCYQMPCJpzqPBmyPDALzQbh/ngaRN6qPRAwVIcdASNpE07MBovIQth1EJPeiElE7ojZ36evDZBuFsG4pP9tV11dhX7uwxthvH7y9XewgnbUct2xhaaBVN0lY=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 5480d5b254a487a11b77a101419fe1ce_ea886adbec1b11f1961f525400f8a581
+    ReservedCode2: flYqwhMzh/k1Z5aEIIZgB8D3UVvBu5GMpT2exI1beNbL41G1lVM03UIUx2qGWY56reCxCYQMPCJpzqPBmyPDALzQbh/ngaRN6qPRAwVIcdASNpE07MBovIQth1EJPeiElE7ojZ36evDZBuFsG4pP9tV11dhX7uwxthvH7y9XewgnbUct2xhaaBVN0lY=
+---
+
 # Visitor Arrivals, Hotel Occupancy and Bus Ridership in Macao
+
 ### CISC7204 Data Science Portfolio — project repository
 
 Portfolio: **KONG KIN MENG**, CISC7204 Data Science, University of Macau.
@@ -12,14 +24,18 @@ Everything the report claims can be traced to a file in this tree: the cleaning 
 input series, the pipeline notebook rebuilds the panels and the figures, the dashboard reads the same
 panels, and the report quotes only those numbers.
 
-| | |
-|---|---|
-| **Project status** | Analysis and report delivered (November 2026). Reproducible from the committed data; two exploratory matching layers are committed as results rather than as scripts (see [§6](#6-limitations)). |
-| **Unit of analysis** | Calendar month (2023-01 … 2026-09), with a district × hour layer and a stop-level supply layer underneath. |
-| **Headline result** | Arrivals, occupancy and bus ridership move together strongly (r = 0.759 monthly, r = 0.913 for occupancy), but the supply is spatially and temporally misaligned: Taipa & Cotai carries 56.1% of visitor headcount against 28.7% of scheduled departures. |
-| **Deliverables** | `reports/cisc7204-Class_E-Team_01-FinalReport.docx` / `.pdf`, `Dashboard/CISC7204_ClassE_Team01_Dashboard.html` (self-contained), `figures/` |
+
+|                      |                                                                                                                                                                                                                                                           |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Project status**   | Analysis and report delivered (November 2026). Reproducible from the committed data; two exploratory matching layers are committed as results rather than as scripts (see [§6](#6-limitations)).                                                          |
+| **Unit of analysis** | Calendar month (2023-01 … 2026-09), with a district × hour layer and a stop-level supply layer underneath.                                                                                                                                                |
+| **Headline result**  | Arrivals, occupancy and bus ridership move together strongly (r = 0.759 monthly, r = 0.913 for occupancy), but the supply is spatially and temporally misaligned: Taipa & Cotai carries 56.1% of visitor headcount against 28.7% of scheduled departures. |
+| **Deliverables**     | `reports/cisc7204-Class_E-Team_01-FinalReport.docx` / `.pdf`, `Dashboard/CISC7204_ClassE_Team01_Dashboard.html` (self-contained), `figures/`                                                                                                              |
+
 
 ---
+
+
 
 ## 1. Research question
 
@@ -32,16 +48,20 @@ follow the same shape?
 Three hypotheses operationalise RQ1 on a fixed 36-month window (2023-01 to 2025-12, the post-pandemic
 recovery and the only stretch in which all three series are published on a comparable basis):
 
-| | Hypothesis |
-|---|---|
-| **H1** | Monthly visitor arrivals and bus ridership are positively associated. |
+
+|        | Hypothesis                                                                                                                      |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| **H1** | Monthly visitor arrivals and bus ridership are positively associated.                                                           |
 | **H2** | Monthly visitor arrivals and hotel occupancy are positively associated, more strongly for overnight than for same-day visitors. |
-| **H3** | Hotel occupancy and bus ridership remain associated after controlling for arrivals. |
+| **H3** | Hotel occupancy and bus ridership remain associated after controlling for arrivals.                                             |
+
 
 RQ2 is answered twice: once on the seasonal index (2023-2025 base) and once by comparing the nine
 published months of 2026 against the same calendar months of that base.
 
 ---
+
+
 
 ## 2. Data: sources, coverage and usage permissions
 
@@ -49,37 +69,41 @@ All inputs are **official statistics published by Macao SAR government agencies*
 timetable repository and one open boundary repository). Downloads were taken on **4 November 2026**;
 the derived panels extend to **September 2026** on the same day.
 
-| Source | What is used | Coverage | Link |
-|---|---|---|---|
-| **MGTO — Macao Tourism Data Plus** | Visitor headcount by statistical district × hour (year-to-date workbooks) | 2023-01 … 2026-09, 24 districts × 24 hours | <https://dataplus.macaotourism.gov.mo/> |
-| **DSEC (Statistics and Census Service)** | Visitor arrivals; hotel occupancy rate; hotel guests and room supply | Arrivals 2008-01 … 2026-09 (225 months); hotel series 2023-01 … 2026-09 | <https://www.dsec.gov.mo/en-US/> |
-| **DSAT (Transport Bureau)** | Public-bus passenger trips and buses in service, monthly / quarterly releases | 2020 … 2026, per-row provenance in `Monthly_Bus_Database/source_index.csv` | <https://www.dsat.gov.mo/> |
-| **data.gov.mo** | Public bus passenger trips (cumulative), bus route / stop shapefile | used for the stop inventory and cross-checks | <https://data.gov.mo/> |
-| **macau-bus-data** (open GitHub repository) | Stop list and published timetables, used to derive scheduled weekday departures per stop | snapshot used for the 586-stop supply layer | open repository, cited in the report |
-| **Macao Online Map statistical-district polygons**, redistributed as GeoJSON by `ioloas/macau-map-data` and `ngsiolei/macau-map-data` | The 24 DSEC statistical-district boundaries (WGS84) | downloaded 6 Nov 2026; merged layer in `data_processed/macau_stats_zones.geojson` | open repositories, cited in the report |
+
+| Source                                                                                                                                | What is used                                                                             | Coverage                                                                          | Link                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **MGTO — Macao Tourism Data Plus**                                                                                                    | Visitor headcount by statistical district × hour (year-to-date workbooks)                | 2023-01 … 2026-09, 24 districts × 24 hours                                        | [https://dataplus.macaotourism.gov.mo/](https://dataplus.macaotourism.gov.mo/) |
+| **DSEC (Statistics and Census Service)**                                                                                              | Visitor arrivals; hotel occupancy rate; hotel guests and room supply                     | Arrivals 2008-01 … 2026-09 (225 months); hotel series 2023-01 … 2026-09           | [https://www.dsec.gov.mo/en-US/](https://www.dsec.gov.mo/en-US/)               |
+| **DSAT (Transport Bureau)**                                                                                                           | Public-bus passenger trips and buses in service, monthly / quarterly releases            | 2020 … 2026, per-row provenance in `Monthly_Bus_Database/source_index.csv`        | [https://www.dsat.gov.mo/](https://www.dsat.gov.mo/)                           |
+| **data.gov.mo**                                                                                                                       | Public bus passenger trips (cumulative), bus route / stop shapefile                      | used for the stop inventory and cross-checks                                      | [https://data.gov.mo/](https://data.gov.mo/)                                   |
+| **macau-bus-data** (open GitHub repository)                                                                                           | Stop list and published timetables, used to derive scheduled weekday departures per stop | snapshot used for the 586-stop supply layer                                       | open repository, cited in the report                                           |
+| **Macao Online Map statistical-district polygons**, redistributed as GeoJSON by `ioloas/macau-map-data` and `ngsiolei/macau-map-data` | The 24 DSEC statistical-district boundaries (WGS84)                                      | downloaded 6 Nov 2026; merged layer in `data_processed/macau_stats_zones.geojson` | open repositories, cited in the report                                         |
+
 
 **Usage permissions and responsible sharing.**
 
 - MGTO, DSEC and DSAT publish these series as **public official statistics** for reuse with
-  attribution; the data.gov.mo entries are published on the Macao SAR **open-government-data** terms.
-  This repository redistributes them **for academic, non-commercial coursework**, with the publisher,
-  the release and the access date recorded in the `Note.` line of the report's reference list and in
-  `Monthly_Bus_Database/source_index.csv`. Anyone reusing the data must cite the original publishers,
-  not this repository.
+attribution; the data.gov.mo entries are published on the Macao SAR **open-government-data** terms.
+This repository redistributes them **for academic, non-commercial coursework**, with the publisher,
+the release and the access date recorded in the `Note.` line of the report's reference list and in
+`Monthly_Bus_Database/source_index.csv`. Anyone reusing the data must cite the original publishers,
+not this repository.
 - The two GitHub repositories used for boundaries and timetables are public open-data mirrors of
-  Macao SAR sources; only their redistributed data files are used here.
+Macao SAR sources; only their redistributed data files are used here.
 - **No personal or restricted material is included.** Team photographs, group photos, the
-  introduction video, the photo-bearing slide deck, course work plans, meeting minutes, peer-review
-  sheets and internal audit notes are **not** in this repository. Student IDs are replaced by
-  `[Student ID removed]` throughout; member names are kept, because the team's authorship is declared
-  openly (see [§10](#10-team-declaration-and-my-individual-contribution)). No credentials, API keys or
-  private endpoints exist in the code.
+introduction video, the photo-bearing slide deck, course work plans, meeting minutes, peer-review
+sheets and internal audit notes are **not** in this repository. Student IDs are replaced by
+`[Student ID removed]` throughout; member names are kept, because the team's authorship is declared
+openly (see [§10](#10-team-declaration-and-my-individual-contribution)). No credentials, API keys or
+private endpoints exist in the code.
 - Two consequences of the sources that the analysis respects rather than hides: **bus ridership counts
-  residents as well as visitors**, and the district × hour head-count is a **sample of visitor presence**
-  (it reproduces 99.9% of arrivals in 2025), not a count of arrivals. The two systems are never combined
-  arithmetically — only as shares, ratios and correlations.
+residents as well as visitors**, and the district × hour head-count is a **sample of visitor presence**
+(it reproduces 99.9% of arrivals in 2025), not a count of arrivals. The two systems are never combined
+arithmetically — only as shares, ratios and correlations.
 
 ---
+
+
 
 ## 3. Repository structure
 
@@ -107,51 +131,57 @@ the derived panels extend to **September 2026** on the same day.
 
 Key data files (`data_processed/`):
 
-| File | Shape | Content |
-|---|---|---|
-| `monthly_panel_2023_01_2026_09.csv` | 45 rows | the master monthly panel: arrivals, occupancy, guests, rooms, bus trips, buses in service, district headcount, hits per arrival |
-| `quarterly_panel_2023Q1_2026Q3.csv` | 15 rows | the same at quarterly grain, including bus trips per arrival |
-| `demand_district_hour_panel_2023_2026.csv` | 25,920 rows | 24 districts × 24 hours × 45 months of visitor headcount, with the zone mapping |
-| `match_zone_supply_demand.csv` | 3 rows | zone shares of demand, departures and stops, with the demand-per-departure and supply-to-demand ratios (2026-01 … 2026-07) |
-| `match_hourly_profile.csv` | 24 rows | hour-of-day demand share against weekday / weekend departure shares |
-| `demand_monthly_arrivals.csv` | 225 rows | long-run monthly arrivals, 2008-01 … 2026-09 |
-| `district_map_metrics.csv`, `stop_district_assignment.csv` | 24 / 586 rows | district indicators and the point-in-polygon assignment of every bus stop |
 
-Field-by-field definitions, units and caveats: **[`reports/data_dictionary.md`](reports/data_dictionary.md)**.
+| File                                                       | Shape         | Content                                                                                                                         |
+| ---------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `monthly_panel_2023_01_2026_09.csv`                        | 45 rows       | the master monthly panel: arrivals, occupancy, guests, rooms, bus trips, buses in service, district headcount, hits per arrival |
+| `quarterly_panel_2023Q1_2026Q3.csv`                        | 15 rows       | the same at quarterly grain, including bus trips per arrival                                                                    |
+| `demand_district_hour_panel_2023_2026.csv`                 | 25,920 rows   | 24 districts × 24 hours × 45 months of visitor headcount, with the zone mapping                                                 |
+| `match_zone_supply_demand.csv`                             | 3 rows        | zone shares of demand, departures and stops, with the demand-per-departure and supply-to-demand ratios (2026-01 … 2026-07)      |
+| `match_hourly_profile.csv`                                 | 24 rows       | hour-of-day demand share against weekday / weekend departure shares                                                             |
+| `demand_monthly_arrivals.csv`                              | 225 rows      | long-run monthly arrivals, 2008-01 … 2026-09                                                                                    |
+| `district_map_metrics.csv`, `stop_district_assignment.csv` | 24 / 586 rows | district indicators and the point-in-polygon assignment of every bus stop                                                       |
+
+
+Field-by-field definitions, units and caveats: `[reports/data_dictionary.md](reports/data_dictionary.md)`.
 
 ---
+
+
 
 ## 4. Methods
 
 1. **Cleaning to a common month key.** The three modules are cleaned independently and reduced to the
-   **45 complete months 2023-01 … 2026-09** (the arrivals series is kept back to 2008 for context).
+  **45 complete months 2023-01 … 2026-09** (the arrivals series is kept back to 2008 for context).
    MGTO files are published year-to-date, so only the last file of each year is parsed — otherwise
    months would be counted two to four times. Cleaning decisions are recorded in the data dictionary.
 2. **Panel construction.** The three integrated panels are rebuilt from the raw and intermediate files
-   by `scripts/build_panels.py`, which snapshots and hashes the previous versions before overwriting and
+  by `scripts/build_panels.py`, which snapshots and hashes the previous versions before overwriting and
    refuses to write unless the district × hour result is exactly 45 months × 576 rows.
 3. **Matching layers.** Demand (district × hour headcount) and supply (scheduled departures per stop,
-   per zone, per hour) are put on the same keys to produce the two ratio tables: three-zone shares of
+  per zone, per hour) are put on the same keys to produce the two ratio tables: three-zone shares of
    demand / departures / stops, and the hour-of-day demand share against weekday and weekend departure
    shares, with the gap in percentage points.
 4. **Association tests.** Pearson correlation at monthly (n = 36) and quarterly (n = 12) grain for H1 and
-   H2; H3 is a **partial correlation** of occupancy and ridership given arrivals, with a bootstrap
+  H2; H3 is a **partial correlation** of occupancy and ridership given arrivals, with a bootstrap
    percentile interval, because both are driven by the same demand scale.
 5. **Seasonality and the 2026 check.** A seasonal index on the 2023-2025 monthly mean, plus a
-   month-by-month comparison of the nine published months of 2026 against the same calendar months of
+  month-by-month comparison of the nine published months of 2026 against the same calendar months of
    that base (Spearman rank correlation for shape, index values for level).
 6. **Geography.** The same panel on the **24 DSEC statistical districts**: headcount stock over the 45
-   months, density per km², weekday scheduled departures per district (586 stops assigned by
+  months, density per km², weekday scheduled departures per district (586 stops assigned by
    point-in-polygon; 19 stops outside every polygon are **excluded, not snapped**), and a supply
    elasticity across districts.
 7. **Presentation.** A Plotly Dash dashboard and a self-contained HTML export of the same views, so the
-   interactive version can be opened without a server.
+  interactive version can be opened without a server.
 
 **Chart design is treated as part of the method**: the report assesses every figure that carries an
 argument on four qualities (truthful, functional, beautiful, insightful) and records the weak points
 that survive into the limitations.
 
 ---
+
+
 
 ## 5. Findings
 
@@ -223,36 +253,40 @@ method.
 
 ---
 
+
+
 ## 6. Limitations
 
 - **Measurement systems are not interchangeable.** Bus ridership counts boardings by residents and
-  visitors; the district × hour figure is a sample of visitor presence (99.9% of arrivals in 2025), not
-  a count of arrivals; occupancy is a room-based rate from a hotel survey. The three are compared as
-  shares, ratios and correlations only, never added or subtracted.
+visitors; the district × hour figure is a sample of visitor presence (99.9% of arrivals in 2025), not
+a count of arrivals; occupancy is a room-based rate from a hotel survey. The three are compared as
+shares, ratios and correlations only, never added or subtracted.
 - **Window.** H1-H3 use the 36 months 2023-01 … 2025-12. The panels carry 45 months and 15 quarters so
-  that the window and the pandemic exclusion can be audited from the data; the longer span is used for
-  context and seasonality only.
+that the window and the pandemic exclusion can be audited from the data; the longer span is used for
+context and seasonality only.
 - **2026 is a snapshot.** Nine months, and the MGTO files are released year-to-date, so the 2026 figures
-  come from a single year-to-date file; the hour layer stops at July 2026.
+come from a single year-to-date file; the hour layer stops at July 2026.
 - **Supply is inferred, not observed.** Weekday departures are read from published timetables at the
-  midpoint of each headway range; weekend and weekday supply are averaged over one timetable snapshot
-  rather than tracked across 45 months.
+midpoint of each headway range; weekend and weekday supply are averaged over one timetable snapshot
+rather than tracked across 45 months.
 - **Occupancy is a simple mean** across hotel establishments, not a room-night weighted rate.
 - **Coverage gaps in the source.** Buses in service are not published from 2026-04 onward; the September
-  2026 same-day / overnight split is not published, so that share is blank rather than interpolated.
+2026 same-day / overnight split is not published, so that share is blank rather than interpolated.
 - **Correlation assumptions.** Arrivals are strongly seasonal and autocorrelated, so the Pearson p-values
-  are indicative; the report leans on effect sizes and on the partial correlation instead of on
-  significance alone, and a nine-point seasonal base can be moved by one unusual year.
+are indicative; the report leans on effect sizes and on the partial correlation instead of on
+significance alone, and a nine-point seasonal base can be moved by one unusual year.
 - **Two steps are results, not scripts.** `match_zone_supply_demand.csv` and `match_hourly_profile.csv`
-  were produced by exploratory steps that were not saved as scripts; they are committed so the notebook
-  runs end to end, but rebuilding them from `data/` means redoing two joins by hand. Everything else in
-  the chain is scripted and re-runnable (see [§8](#8-how-to-reproduce)).
+were produced by exploratory steps that were not saved as scripts; they are committed so the notebook
+runs end to end, but rebuilding them from `data/` means redoing two joins by hand. Everything else in
+the chain is scripted and re-runnable (see [§8](#8-how-to-reproduce)).
 
 ---
 
+
+
 ## 7. Dependencies and environment
 
-Declared in **[`requirements.txt`](requirements.txt)** (lower bounds, not pins):
+Declared in `[requirements.txt](requirements.txt)` (lower bounds, not pins):
 
 ```
 pandas>=2.2   numpy>=1.26   scipy>=1.13   openpyxl>=3.1
@@ -271,6 +305,8 @@ pip install -r requirements.txt
 ```
 
 ---
+
+
 
 ## 8. How to reproduce
 
@@ -322,43 +358,51 @@ python scripts/build_hotel_tables.py --check
 python scripts/sync_dashboard_data.py --check
 ```
 
+
+
 ### Dashboard
 
 ```bash
 python Dashboard/app.py                 # serves the interactive dashboard locally
 ```
 
-or open **`Dashboard/CISC7204_ClassE_Team01_Dashboard.html`** directly — it is a self-contained export
+or open `Dashboard/CISC7204_ClassE_Team01_Dashboard.html` directly — it is a self-contained export
 (Plotly embedded) and needs no server. Screenshots of the rendered views are in `Dashboard/preview/`.
 
 ---
 
+
+
 ## 9. What I would improve next
 
 1. Turn the two hand-made matching layers into scripts, so that the whole chain — not eight of nine
-   steps — runs from `data/` with no manual joins.
+  steps — runs from `data/` with no manual joins.
 2. Replace the timetable-midpoint supply estimate with observed vehicle movements (or at least with
-   several timetable snapshots), which is the weakest link in the zone and hour gap claims.
+  several timetable snapshots), which is the weakest link in the zone and hour gap claims.
 3. Weight occupancy by room-nights instead of taking a simple mean, and add the 2026 same-day split as
-   soon as DSEC publishes it.
+  soon as DSEC publishes it.
 4. Move from correlation to an explicit counterfactual: given the district × hour demand, what would a
-   supply allocation with elasticity 1.0 look like, and what would it cost?
+  supply allocation with elasticity 1.0 look like, and what would it cost?
 
 ---
+
+
 
 ## 10. Team declaration and my individual contribution
 
 This is a **team project**, submitted in CISC7204 Class E Team 01 by six members, and the report is
 authored jointly:
 
-| Member | Module duty recorded in the report |
-|---|---|
-| SONG ZHUOXI | coordinator and project tracker; delivery plan and source-market composition |
+
+| Member            | Module duty recorded in the report                                                                                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SONG ZHUOXI       | coordinator and project tracker; delivery plan and source-market composition                                                                                             |
 | **KONG KIN MENG** | **arrivals module lead (including the same-day / overnight split); owner of the master dataset; merges the monthly and quarterly panels and runs the validation checks** |
-| FONG HIO LAM | scribe |
-| KUAN CHI KIT | quality reviewer |
-| FONG CHIN WAI | team reporter; quality review support |
-| XIAN QILAN | liaison |
+| FONG HIO LAM      | scribe                                                                                                                                                                   |
+| KUAN CHI KIT      | quality reviewer                                                                                                                                                         |
+| FONG CHIN WAI     | team reporter; quality review support                                                                                                                                    |
+| XIAN QILAN        | liaison                                                                                                                                                                  |
+
 
 **My own contribution (KONG KIN MENG).** I led the visitor-arrivals module, including the same-day /
 overnight split, and I own the master dataset: I merged the monthly and quarterly panels, ran the
@@ -375,17 +419,19 @@ publishers.
 
 ---
 
+
+
 ## 11. Files, references and licence
 
-- Report: [`reports/cisc7204-Class_E-Team_01-FinalReport.pdf`](reports/cisc7204-Class_E-Team_01-FinalReport.pdf)
-  ([`.docx`](reports/cisc7204-Class_E-Team_01-FinalReport.docx)) — research questions, data audit,
-  methods, results, discussion, limitations, division of work.
-- Data documentation: [`reports/data_dictionary.md`](reports/data_dictionary.md) — every panel, column,
-  unit, source file and cleaning decision.
+- Report: `[reports/cisc7204-Class_E-Team_01-FinalReport.pdf](reports/cisc7204-Class_E-Team_01-FinalReport.pdf)`
+(`[.docx](reports/cisc7204-Class_E-Team_01-FinalReport.docx)`) — research questions, data audit,
+methods, results, discussion, limitations, division of work.
+- Data documentation: `[reports/data_dictionary.md](reports/data_dictionary.md)` — every panel, column,
+unit, source file and cleaning decision.
 - Figure register: filenames carry the report figure number, and each figure is produced by exactly one
-  notebook cell, so a chart can be matched to its caption without opening a register.
+notebook cell, so a chart can be matched to its caption without opening a register.
 - Data citation: MGTO *Macao Tourism Data Plus*; DSEC visitor arrivals, hotel occupancy, guests and
-  rooms; DSAT monthly / quarterly ridership releases; data.gov.mo; accessed 4 November 2026.
+rooms; DSAT monthly / quarterly ridership releases; data.gov.mo; accessed 4 November 2026.
 - Code in this repository is released for academic reuse with attribution to CISC7204 Class E Team 01.
-  **Data files are redistributed, not re-licensed**: they remain the property of their publishers and
-  are subject to each publisher's terms.
+**Data files are redistributed, not re-licensed**: they remain the property of their publishers and *are subject to each publisher's terms.*
+
