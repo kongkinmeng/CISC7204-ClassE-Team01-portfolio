@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 5480d5b254a487a11b77a101419fe1ce_e53b416aebbd11f1961f525400f8a581
-    ReservedCode1: GgbdYew4ZqQvbPauaBd5hGGEawcNJrjn72l9RYe0yb9mpq7P1vswhW8yMeKoqp6wWJ23/3y8l6LCIRDlRrixp1GQSSKXCoWHpHGdMvWN5IyeUCKJRU42Oj9xvl7mmbzxMAAYUpqYNhH+7SU3VnQrph8Aout7HGtlw9oLTIfS9m4YHrXuqKRqE04uo6Y=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 5480d5b254a487a11b77a101419fe1ce_e53b416aebbd11f1961f525400f8a581
-    ReservedCode2: GgbdYew4ZqQvbPauaBd5hGGEawcNJrjn72l9RYe0yb9mpq7P1vswhW8yMeKoqp6wWJ23/3y8l6LCIRDlRrixp1GQSSKXCoWHpHGdMvWN5IyeUCKJRU42Oj9xvl7mmbzxMAAYUpqYNhH+7SU3VnQrph8Aout7HGtlw9oLTIfS9m4YHrXuqKRqE04uo6Y=
----
-
 # Notebooks — Usage Guide
 
 This file documents the two Jupyter notebooks that produce every figure and every table of the
@@ -267,5 +256,3 @@ writes and explicitly excludes these six (they are the "legacy" files in its not
 | Visualisation notebook §2 audit gate      | structural checks pass, `qa_report.csv` loaded                   |
 | Visualisation notebook §11 quality gate   | its checks print without an assertion error                      |
 | Visualisation notebook code cell 2 output | `versions    : pandas 3.0.3 | numpy 2.4.6 | matplotlib 3.11.0 | seaborn 0.13.2` |
-
-

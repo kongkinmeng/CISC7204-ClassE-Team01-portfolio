@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 3948123ca1e8ab71efaa265617bdd19e_529ba1ede31211f189bc525400248c00
-    ReservedCode1: uG3pe5YvL++jC0XQ145K1B0TdxgOI9M9QH4zwueg8GAtpG5EQdgU4X9uBn3Zqkd8z3/BmeIlVTi4V7D/57DcpbVMnsZAURSI0Yq+XYI+Z2+rVtg+qfJp+P2OKn/HvhiKR66qqN81VEk0M7GysbNvAUtcmG6fIQKPuPhmmUV38ox3mfuISSt8VF15TDQ=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 3948123ca1e8ab71efaa265617bdd19e_529ba1ede31211f189bc525400248c00
-    ReservedCode2: uG3pe5YvL++jC0XQ145K1B0TdxgOI9M9QH4zwueg8GAtpG5EQdgU4X9uBn3Zqkd8z3/BmeIlVTi4V7D/57DcpbVMnsZAURSI0Yq+XYI+Z2+rVtg+qfJp+P2OKn/HvhiKR66qqN81VEk0M7GysbNvAUtcmG6fIQKPuPhmmUV38ox3mfuISSt8VF15TDQ=
----
-
 # Interactive Dashboard - Visitor Arrivals, Hotel Occupancy and Bus Ridership in Macao
 
 Companion deliverable for **CISC7204 Data Science and Data Visualization, Class E, Team 01**.
@@ -183,4 +172,3 @@ Fig 7 carried 153 months; setting `Year = 2024` re-sliced Figs 4 and 6 to 12 poi
 populated in Fig 5, and returning to `All` restored 45 / 45. The PNGs in
 `preview/figs/` predate this animation layer, so they show the earlier, filter-only control set; the
 `preview/hotel_*.png` crops were taken from the current build.
-*(AI-generated content, for reference only.)*

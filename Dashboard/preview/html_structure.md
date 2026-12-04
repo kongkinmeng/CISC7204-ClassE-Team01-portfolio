@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 8aaebaa239fa14c1cf5eb03fd99189ca_b911f542e6de11f184bd52540072b1e8
-    ReservedCode1: 75mShYUWl2x0Eu19Gh3OninEZKo52f0kgPq3YDPbn/D1lSz5freuhkkiFujQYRpRWRO5bCpJXjxRkAsIgGp78Y9SoBTLzrzAfHr3VXd5kgaaaClSOENfM5PEtZI8dU/4TDcuj7Q/MHgzmVuOxv718SjWLVhoHF5b0h2VgZauDljiJ6nHoeipnv+zc14=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 8aaebaa239fa14c1cf5eb03fd99189ca_b911f542e6de11f184bd52540072b1e8
-    ReservedCode2: 75mShYUWl2x0Eu19Gh3OninEZKo52f0kgPq3YDPbn/D1lSz5freuhkkiFujQYRpRWRO5bCpJXjxRkAsIgGp78Y9SoBTLzrzAfHr3VXd5kgaaaClSOENfM5PEtZI8dU/4TDcuj7Q/MHgzmVuOxv718SjWLVhoHF5b0h2VgZauDljiJ6nHoeipnv+zc14=
----
-
 # 静态 HTML 结构基准（CISC7204_ClassE_Team01_Dashboard.html）
 
 - 源文件：`C:\Users\07viv\Desktop\CISC7204-Team01\Dashboard\CISC7204_ClassE_Team01_Dashboard.html`（6.12 MB）
@@ -81,4 +70,3 @@ AIGC:
 ```json
 {"responsive": true, "displaylogo": false, "modeBarButtonsToRemove": ["select2d", "lasso2d", "autoScale2d", "toggleSpikelines"], "toImageButtonOptions": {"format": "png", "filename": "cisc7204-team01-chart", "scale": 2}}
 ```
-*（内容由AI生成，仅供参考）*

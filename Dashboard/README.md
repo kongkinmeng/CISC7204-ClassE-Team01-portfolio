@@ -116,4 +116,3 @@ Both builds were captured with headless Chrome (CDP, 1600 px wide, captureBeyond
 - Encoding: all files are UTF-8; on a legacy Windows code page, console output of Chinese district names may be garbled, while the browser rendering is correct.
 
 *This README describes the rewritten Dash build (app.py, 863 lines, 5 callbacks, 4 dropdowns + 2 buttons, 16 charts, 6 KPI cards), which matches the static HTML chart by chart.*
-*(AI-generated content, for reference only.)*

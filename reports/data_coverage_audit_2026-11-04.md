@@ -1,25 +1,3 @@
----
-
-AIGC:
-
-    Label: "1"
-
-    ContentProducer: 001191440300708461136T1XGW3
-
-    ProduceID: 8aaebaa239fa14c1cf5eb03fd99189ca_081c5f19d85f11f19232525400248c00
-
-    ReservedCode1: Dyy6ixsDvCi7s6V02KFF3kckmFl2aY9mYle4UA3GWqKAURBJ+dpPAVaMkP78nTlne5IFvdH8nGOx/yyFF/TLUwXJKHBYtZNqBeExOm0BODRofKR3hugN+Px9+l4eB2m43plKgphyjw3hqTBuArEgQ4fvdMG5041ufRbeaEH60+sJKk3ldXLCx5ZR8UA=
-
-    ContentPropagator: 001191440300708461136T1XGW3
-
-    PropagateID: 8aaebaa239fa14c1cf5eb03fd99189ca_081c5f19d85f11f19232525400248c00
-
-    ReservedCode2: Dyy6ixsDvCi7s6V02KFF3kckmFl2aY9mYle4UA3GWqKAURBJ+dpPAVaMkP78nTlne5IFvdH8nGOx/yyFF/TLUwXJKHBYtZNqBeExOm0BODRofKR3hugN+Px9+l4eB2m43plKgphyjw3hqTBuArEgQ4fvdMG5041ufRbeaEH60+sJKk3ldXLCx5ZR8UA=
-
----
-
-
-
 # 数据覆盖与更新时间审计（核查日期 2026-11-04）
 
 
@@ -137,6 +115,3 @@ AIGC:
 3. 酒店入住率为月度值的算术平均，非按客房夜加权；若要加权需补房晚数据。
 
 4. `data/gov_mo_datasets/*.xlsx` 实为 data.gov.mo 的下载包（zip 内含 csv + readme.json），扩展名虽为 xlsx 但 openpyxl 无法读取，需按 zip 处理。
-
-*（内容由AI生成，仅供参考）*
-
