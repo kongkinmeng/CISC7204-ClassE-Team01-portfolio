@@ -249,11 +249,17 @@ claims, and are referenced from the report's Appendix A: `figures/fig6_workplan.
 `figures/fig7_monthly_dashboard.png` (dashboard preview), `figures/fig12_optional_blocks.png`,
 `figures/fig12a_optional_event_gateway.png`, `figures/fig12b_optional_shuttle_goldenweek.png`
 (exploratory blocks), `figures/fig13_2026_shift.png` (2026 shift), plus the ten visualisation exports
-`figures/viz_fig02a_rq1_coupling.png`, `viz_fig06_quarter_profile.png`, `viz_fig07_2026_level_vs_base.png`,
-`viz_fig08_distribution_diagnostics.png`, `viz_fig09_market_waffle.png`, `viz_fig10_lag_crosscorrelation.png`,
-`viz_fig11_regression_diagnostics.png`, `viz_fig12_dashboard_preview.png`, `viz_fig_h1_correlation_matrix.png`
-and `viz_fig_h2_scatter_matrix.png`. `figures/` therefore holds **26 PNGs**, the same 26 that Appendix A of
-the report declares.
+`figures/viz_fig02a_rq1_coupling.png`, `figures/viz_fig06_quarter_profile.png`,
+`figures/viz_fig07_2026_level_vs_base.png`, `figures/viz_fig08_distribution_diagnostics.png`,
+`figures/viz_fig09_market_waffle.png`, `figures/viz_fig10_lag_crosscorrelation.png`,
+`figures/viz_fig11_regression_diagnostics.png`, `figures/viz_fig12_dashboard_preview.png`,
+`figures/viz_fig_h1_correlation_matrix.png` and `figures/viz_fig_h2_scatter_matrix.png`.
+`figures/` therefore holds **26 PNGs**, the same 26 that Appendix A of the report declares.
+
+![Quarterly ridership profile](figures/viz_fig06_quarter_profile.png)
+![2026 level against the 2023-2025 base](figures/viz_fig07_2026_level_vs_base.png)
+![Distribution and lag structure diagnostics](figures/viz_fig10_lag_crosscorrelation.png)
+![Regression diagnostics](figures/viz_fig11_regression_diagnostics.png)
 
 **Scope of the claim.** The findings describe Macao in the 2023-2025 recovery window at monthly,
 quarterly, zone, hour and district grain. They do not establish causality, and they do not transfer
