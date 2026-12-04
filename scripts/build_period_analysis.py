@@ -1,7 +1,7 @@
 """Build the month / quarter / year analysis layers and the optional analysis blocks.
 
 Reads only committed files in ``data_processed/`` and writes the extra tables used by
-section 14 of ``notebooks/cisc7204_pipeline_M3_vivi.ipynb`` (period detail) and by the
+section 14 of ``notebooks/cisc7204_pipeline_M3.ipynb`` (period detail) and by the
 supplementary analysis note in ``reports/``.
 
 Every table carries the grain in its name so the notebook never has to re-derive a join.
@@ -219,10 +219,10 @@ gws = gws.merge(peak, on=["year", "gw_short"], how="left")
 save(gws, "optional_goldenweek_summary.csv", "golden week: total, mean, peak multiplier vs the month average, peak day")
 
 # 4e 2026 snapshot against the 2023-2025 baseline
-base = DH[DH["year"].between(2023, 2025)]
+base = DH[DH["year"].between(2023, 2025) & DH["month"].between(1, 9)]
 b_zone = (base.groupby("zone")["headcount"].sum() / base["headcount"].sum() * 100).round(2)
 b_hour = (base.groupby("hour")["headcount"].sum() / base["headcount"].sum() * 100).round(3)
-y26 = DH[DH["year"] == 2026]
+y26 = DH[DH["year"].eq(2026) & DH["month"].between(1, 9)]
 s_zone = (y26.groupby("zone")["headcount"].sum() / y26["headcount"].sum() * 100).round(2)
 s_hour = (y26.groupby("hour")["headcount"].sum() / y26["headcount"].sum() * 100).round(3)
 zshift = pd.DataFrame({"zone": b_zone.index,
@@ -233,8 +233,8 @@ hshift = pd.DataFrame({"hour": b_hour.index,
                        "share_2023_2025_pct": b_hour.values,
                        "share_2026_jan_sep_pct": s_hour.reindex(b_hour.index).values})
 hshift["delta_pp"] = (hshift["share_2026_jan_sep_pct"] - hshift["share_2023_2025_pct"]).round(3)
-save(zshift, "optional_2026_zone_shift.csv", "zone share, 2023-2025 baseline vs 2026 Jan-Sep")
-save(hshift, "optional_2026_hour_shift.csv", "hour-of-day share, 2023-2025 baseline vs 2026 Jan-Sep")
+save(zshift, "optional_2026_zone_shift.csv", "zone share, 2023-2025 vs 2026, Jan-Sep in both periods")
+save(hshift, "optional_2026_hour_shift.csv", "hour-of-day share, 2023-2025 vs 2026, Jan-Sep in both periods")
 
 # ---------------------------------------------------------------- 5. print an audit
 print("=" * 78)

@@ -2,7 +2,7 @@
 
 # Monthly Bus Database - Macau public bus
 
-Built 2026-11-04. Owner: Fong Chin Wai ([Student ID removed]) / Fong Hoi Lam ([Student ID removed]).
+Built 2026-11-04. Owner: Fong Chin Wai (mc653748) / Fong Hoi Lam (mc654953).
 
 ## What this folder is
 

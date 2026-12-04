@@ -112,11 +112,19 @@ arithmetically — only as shares, ratios and correlations.
 ├── scripts/                  cleaning and build scripts (see §8)
 ├── notebooks/
 │   ├── cisc7204_pipeline_M3.ipynb                     main pipeline: cleaning, panels, figures 1-14, district map
-│   └── CISC7204_ClassE_Team01_Visualization.ipynb     hypothesis tests, diagnostic and supplementary visuals
+│   ├── CISC7204_ClassE_Team01_Visualization.ipynb     hypothesis tests, diagnostic and supplementary visuals
+│   ├── README_Notebooks.md                            what each notebook/cell does, run order and outputs
+│   └── Cross_check_and_pending_revisions.md           cell-by-cell cross-check of figures against the report
 ├── Dashboard/                Plotly Dash app, build script, self-contained HTML export, data copy, previews
-├── figures/                  the ten figures embedded in this README / the report
-└── reports/                  final report (docx + pdf), data dictionary
+│   ├── README_Dashboard.md   how to run the app and how the HTML export is produced
+│   ├── assets/               stylesheets injected into the Dash app
+│   └── preview/              rendered screenshots + html_structure.md/json of the exported page
+├── figures/                  the 26 figures delivered with the report (16 pipeline + 10 visualisation exports)
+└── reports/                  final report (docx + pdf), data dictionary, data coverage audit, interactive district map
 ```
+
+The `dataset/` folder is committed in **lower case**, and every path in code and documentation points to
+`dataset/` so that the tree resolves on case-sensitive systems as well as on Windows.
 
 Key data files (`data_processed/`):
 
@@ -183,7 +191,7 @@ overnight / same-day split moves in the expected direction, but the intervals ov
 as a direction only.
 
 **H3 — occupancy and ridership stay associated after controlling for arrivals: not supported.**
-The raw correlation is r = 0.741, but the **partial r = 0.179 (p = 0.296)**. The occupancy–ridership
+The raw correlation is r = 0.741, but the **partial r = 0.179 (p = 0.303)**. The occupancy–ridership
 link is largely the demand scale speaking, which is why the report describes H1 and H2 as
 **co-movement during a recovery**, not as a steady-state relationship.
 
@@ -224,8 +232,9 @@ the nine months (index 109.8 in June to 155.8 in February). The seasonal index p
 
 **Inside the city, demand is concentrated.** On the 24 districts the Herfindahl index is **2,229** (the
 equivalent of 4.49 equal districts) and the top three districts hold **62.43%** of headcount; Cotai alone
-is 43.7%. The cross-district supply elasticity is **0.348** — a district with ten times the visitor load
-carries only about 2.2 times the scheduled departures.
+is 43.7% of the 2023-2025 base (44.0% of the 45-month total). The cross-district supply elasticity is
+**0.348** — a district with ten times the visitor load carries only about 2.2 times the scheduled
+departures.
 
 ![District choropleth](figures/fig14_district_choropleth.png)
 *Figure 14 — The 24-district layer: level, 2026 shift and density.*
@@ -234,6 +243,17 @@ Supporting views — quarterly evolution, annual alignment, monthly zone share, 
 heatmap — are in `figures/` and `figures/fig9_quarterly_evolution.png`,
 `figures/fig10_annual_alignment.png`, `figures/fig11_zone_month_share.png`,
 `figures/fig5_district_hour_heatmap.png`.
+
+The remaining delivered figures carry the process and the robustness checks rather than the headline
+claims, and are referenced from the report's Appendix A: `figures/fig6_workplan.png` (work plan),
+`figures/fig7_monthly_dashboard.png` (dashboard preview), `figures/fig12_optional_blocks.png`,
+`figures/fig12a_optional_event_gateway.png`, `figures/fig12b_optional_shuttle_goldenweek.png`
+(exploratory blocks), `figures/fig13_2026_shift.png` (2026 shift), plus the ten visualisation exports
+`figures/viz_fig02a_rq1_coupling.png`, `viz_fig06_quarter_profile.png`, `viz_fig07_2026_level_vs_base.png`,
+`viz_fig08_distribution_diagnostics.png`, `viz_fig09_market_waffle.png`, `viz_fig10_lag_crosscorrelation.png`,
+`viz_fig11_regression_diagnostics.png`, `viz_fig12_dashboard_preview.png`, `viz_fig_h1_correlation_matrix.png`
+and `viz_fig_h2_scatter_matrix.png`. `figures/` therefore holds **26 PNGs**, the same 26 that Appendix A of
+the report declares.
 
 **Scope of the claim.** The findings describe Macao in the 2023-2025 recovery window at monthly,
 quarterly, zone, hour and district grain. They do not establish causality, and they do not transfer
@@ -414,9 +434,22 @@ publishers.
 
 - Report: `[reports/cisc7204-Class_E-Team_01-FinalReport.pdf](reports/cisc7204-Class_E-Team_01-FinalReport.pdf)`
 (`[.docx](reports/cisc7204-Class_E-Team_01-FinalReport.docx)`) — research questions, data audit,
-methods, results, discussion, limitations, division of work.
+methods, results, discussion, limitations, division of work. This is the final submission version; the
+only change made here is that the six student IDs on the authorship page are replaced by
+`[Student ID removed]`.
 - Data documentation: `[reports/data_dictionary.md](reports/data_dictionary.md)` — every panel, column,
 unit, source file and cleaning decision.
+- Data coverage audit: `[reports/data_coverage_audit_2026-11-04.md](reports/data_coverage_audit_2026-11-04.md)`
+— what each source publishes, what is missing, and how the gaps were handled.
+- Interactive district map: `[reports/district_map_interactive.html](reports/district_map_interactive.html)`
+— the 24-district layer, exported from the pipeline notebook and readable without a server.
+- Notebook guide: `[notebooks/README_Notebooks.md](notebooks/README_Notebooks.md)` — run order, cell map
+and the output file each cell writes; `[notebooks/Cross_check_and_pending_revisions.md](notebooks/Cross_check_and_pending_revisions.md)`
+records the cell-by-cell cross-check between figures and report.
+- Dashboard guide: `[Dashboard/README_Dashboard.md](Dashboard/README_Dashboard.md)` — how the app and the
+self-contained HTML export are produced; page geometry in `Dashboard/preview/html_structure.md`.
+- Output register: `data_processed/output_manifest.csv` lists every processed table and every figure with
+its script, notebook cell and row count, so a delivered number can be traced back to the cell that made it.
 - Figure register: filenames carry the report figure number, and each figure is produced by exactly one
 notebook cell, so a chart can be matched to its caption without opening a register.
 - Data citation: MGTO *Macao Tourism Data Plus*; DSEC visitor arrivals, hotel occupancy, guests and

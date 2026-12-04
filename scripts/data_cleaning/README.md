@@ -1,7 +1,18 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 8aaebaa239fa14c1cf5eb03fd99189ca_cc275532ea8a11f1a20652540072b1e8
+    ReservedCode1: BmJDcW2BoKhVJyztgLGN2+kVI3Nbu4J64THuzofvzJtjF7NgeS1RoSc9mHa2cyOKyfVE3GzFHD7FYqCMQS/4I37BWWda6FwTMeuKlMfPzU+Y5AFb4fFR3X1znCdpDSzcP7/c5RPyTg6hSI0SifNtkyA8YDbsCDSScTuToJk5oxK1hEXBHcX2Sko17Us=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 8aaebaa239fa14c1cf5eb03fd99189ca_cc275532ea8a11f1a20652540072b1e8
+    ReservedCode2: BmJDcW2BoKhVJyztgLGN2+kVI3Nbu4J64THuzofvzJtjF7NgeS1RoSc9mHa2cyOKyfVE3GzFHD7FYqCMQS/4I37BWWda6FwTMeuKlMfPzU+Y5AFb4fFR3X1znCdpDSzcP7/c5RPyTg6hSI0SifNtkyA8YDbsCDSScTuToJk5oxK1hEXBHcX2Sko17Us=
+---
+
 # scripts/data_cleaning
 
 Numbered cleaning scripts behind Section 3.2.2 of the final report. They take the raw downloads in
-`data/`, `Dataset/` and `Monthly_Bus_Database/`, clean the three module series, rebuild the analysis
+`data/`, `dataset/` and `Monthly_Bus_Database/`, clean the three module series, rebuild the analysis
 panel and check the result against the delivered files.
 
 Run everything, in order, from the repository root:
@@ -18,13 +29,13 @@ input never reaches a figure.
 ```
                 raw download / committed extract                     script                      output
 data/mgtodataplus/MacaoDistrictTourismData_{202312,202412,202512,202609}_en.xlsx   (gated by 01)
-Dataset/*.csv, demand_monthly_arrivals.csv, DSEC hotel extracts, bus_monthly_2020_2026.csv
+dataset/*.csv, demand_monthly_arrivals.csv, DSEC hotel extracts, bus_monthly_2020_2026.csv
     -> 01_ingest.py          -> data_processed/clean_inventory.csv      (inventory + row-count gates)
     -> 02_clean_series.py    -> data_processed/clean_arrivals.csv, clean_occupancy.csv,
                                 clean_guests_rooms.csv, clean_bus.csv   (45 complete months)
-DSEC_KeyIndicator_{27,127,28}.json + Dataset/DSEC_arrivals_2026_09_supplement.csv
+DSEC_KeyIndicator_{27,127,28}.json + dataset/DSEC_arrivals_2026_09_supplement.csv
     -> build_arrivals.py     -> data_processed/demand_monthly_arrivals.csv        (225 rows)
-Dataset/hotel_occ_total_summary.csv, hotel_Arrival_byHotelStar_summary.csv, Hotel_occ_total.csv
+dataset/hotel_occ_total_summary.csv, hotel_Arrival_byHotelStar_summary.csv, Hotel_occ_total.csv
     -> build_hotel_tables.py -> Dashboard/data/hotel_*.csv                        (45 / 180 / 153 rows)
 the four year-end MGTO workbooks + the cleaned series + the DSEC / DSAT extracts
     -> build_panels.py       -> data_processed/demand_district_hour_panel_2023_2026.csv (25,920 rows),
@@ -49,9 +60,9 @@ re-running it.
 | order | script | input | output |
 | --- | --- | --- | --- |
 | 1 | `01_ingest.py` | all raw downloads (MGTO workbooks, DSEC JSON and CSVs, DSAT bus statistics), plus the delivered panels | `data_processed/clean_inventory.csv` |
-| 2 | `02_clean_series.py` | `data_processed/demand_monthly_arrivals.csv`, `Dataset/Hotel_occ_total.csv`, `Dataset/DSEC_hotel_guests_rooms_2023_01_2026_09.csv`, `Monthly_Bus_Database/bus_monthly_2020_2026.csv` | `data_processed/clean_arrivals.csv`, `clean_occupancy.csv`, `clean_guests_rooms.csv`, `clean_bus.csv` |
-| 3 | `../build_arrivals.py` | `data/dsec_timeseries/DSEC_KeyIndicator_{27,127,28}.json`, `Dataset/DSEC_arrivals_2026_09_supplement.csv` | `data_processed/demand_monthly_arrivals.csv` (225 rows, 2008-01..2026-09) |
-| 4 | `../build_hotel_tables.py` | `Dataset/hotel_occ_total_summary.csv`, `Dataset/hotel_Arrival_byHotelStar_summary.csv`, `Dataset/Hotel_occ_total.csv` | `Dashboard/data/hotel_occ_monthly_2023_2026.csv`, `hotel_guests_by_star_2023_2026.csv`, `hotel_occ_history_2014_2025.csv` |
+| 2 | `02_clean_series.py` | `data_processed/demand_monthly_arrivals.csv`, `dataset/Hotel_occ_total.csv`, `dataset/DSEC_hotel_guests_rooms_2023_01_2026_09.csv`, `Monthly_Bus_Database/bus_monthly_2020_2026.csv` | `data_processed/clean_arrivals.csv`, `clean_occupancy.csv`, `clean_guests_rooms.csv`, `clean_bus.csv` |
+| 3 | `../build_arrivals.py` | `data/dsec_timeseries/DSEC_KeyIndicator_{27,127,28}.json`, `dataset/DSEC_arrivals_2026_09_supplement.csv` | `data_processed/demand_monthly_arrivals.csv` (225 rows, 2008-01..2026-09) |
+| 4 | `../build_hotel_tables.py` | `dataset/hotel_occ_total_summary.csv`, `dataset/hotel_Arrival_byHotelStar_summary.csv`, `dataset/Hotel_occ_total.csv` | `Dashboard/data/hotel_occ_monthly_2023_2026.csv`, `hotel_guests_by_star_2023_2026.csv`, `hotel_occ_history_2014_2025.csv` |
 | 5 | `../build_panels.py` | the four year-end MGTO year-to-date workbooks, `data_processed/demand_monthly_arrivals.csv`, the DSEC hotel and DSAT bus extracts | `data_processed/demand_district_hour_panel_2023_2026.csv`, `monthly_panel_2023_01_2026_09.csv`, `quarterly_panel_2023Q1_2026Q3.csv` |
 | 6 | `03_panel_build.py` | the four cleaned series, `data_processed/demand_district_hour_panel_2023_2026.csv` | `data_processed/clean_panel_rebuilt.csv` |
 | 7 | `../sync_dashboard_data.py` | the 18 panels the dashboard reads | `Dashboard/data/` (copy only when the MD5 differs, then re-hashed) |
@@ -71,7 +82,7 @@ cells are now reproducible from the repository alone.
 - **Needs the raw downloads:** step 1 (it gates them), step 2 (it reads the raw DSEC and DSAT extracts) and
   step 5 (the four year-end MGTO workbooks are the only source of the district x hour table; the other 41 downloads are gated by step 1 but not parsed).
 - **Runs from the repository alone:** step 3 (three DSEC JSON snapshots plus the 2026-09 supplement, all
-  committed), step 4 (three DSEC extracts committed in `Dataset/`), step 6 (intermediate panels) and
+  committed), step 4 (three DSEC extracts committed in `dataset/`), step 6 (intermediate panels) and
   step 7 (copies of step 5-6 output).
 
 ## What each step checks
@@ -126,3 +137,4 @@ the code.
 Python 3.11 or newer with pandas, numpy and openpyxl (see `requirements.txt` at the repository root; the
 delivered run used Python 3.11.8 with pandas 3.1.1). No network access is needed: every script reads files
 already in the repository.
+*（内容由AI生成，仅供参考）*
